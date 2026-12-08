@@ -19,13 +19,45 @@ public class WoZManager : MonoBehaviour
         TVRemoteController();
         CustomisationRemoteController();
         ManualReactionController();
+        ObedienceStudyRemoteInput();
 
     }
     
     private void TrainingRemoteInput()
     {
         string currentFeature = menuController.GetCurrentFeature();
-        if(currentFeature != "train") { return; }
+        if (currentFeature != "train") { return; }
+
+        if (OVRInput.GetDown(OVRInput.Button.One, OVRInput.Controller.RTouch)) // A button Right
+        {
+            trickLearner.HandleRemoteInput(new string[] { "flip" });
+        }
+        
+        if (OVRInput.GetDown(OVRInput.Button.Two, OVRInput.Controller.RTouch)) // B button Right
+        {
+            trickLearner.HandleRemoteInput(new string[] { "flip", "flip" });
+        }
+
+        if (OVRInput.GetDown(OVRInput.Button.One, OVRInput.Controller.LTouch)) // X button Left
+        {
+            trickLearner.HandleRemoteInput(new string[] { "flip", "spin" });
+        }
+
+        if (OVRInput.GetDown(OVRInput.Button.Two, OVRInput.Controller.LTouch)) // Y button Left
+        {
+            trickLearner.HandleRemoteInput(new string[] { "flip", "spin", "roll" });
+        }
+        
+        if (OVRInput.GetDown(OVRInput.Button.PrimaryThumbstick, OVRInput.Controller.RTouch))
+        {
+            endOfFeatureQuesitonaire.StartQuestionnaire(currentFeature);
+        }
+    }
+
+    private void ObedienceStudyRemoteInput()
+    {
+        string currentFeature = menuController.GetCurrentFeature();
+        if (currentFeature != "obedienceStudy") { return; }
 
         if (OVRInput.GetDown(OVRInput.Button.One, OVRInput.Controller.RTouch)) // A button Right
         {

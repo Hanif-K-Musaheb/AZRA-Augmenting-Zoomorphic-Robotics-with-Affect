@@ -12,6 +12,7 @@ public class MenuController : MonoBehaviour
     public FeatureSignController signController;
     public HatManager CustomisationManager;
     public MetricsMenuController metricsMenuController;
+    public obedienceStudyController obedienceStudyController;
 
     [Header("Feature Colors")]
     public Color trainColor = Color.white;
@@ -19,6 +20,7 @@ public class MenuController : MonoBehaviour
     public Color tvColor = Color.white;
     public Color frisbeeColor = Color.white;
     public Color customColor = Color.white;
+    public Color obedienceStudyColor = Color.white;
    
 
 
@@ -47,6 +49,28 @@ public class MenuController : MonoBehaviour
         signController.ShowExplaination("Training",
                     "Teach Qoobo tricks by saying the command, then rewarding it with praise, a donut, or a stroke!\n\nTricks to teach:\n1. Flip\n2. Double Flip\n3. Flip + Spin\n4. Flip + Spin + Roll\nNote: Qoobo won't always be obedient",
                     trainColor);   
+    }
+
+    public void OnSelectObedienceStudy()
+    {
+        if (Time.time < nextAllowedClickTime) return; 
+        nextAllowedClickTime = Time.time + globalCooldown;
+
+        if (currentFeature == "obedienceStudy")
+        {
+            TurnOffAllFeatures();
+            return; 
+        }
+
+        TurnOffAllFeatures();
+
+        metricsMenuController.SetSpeechToggle(false);
+
+        obedienceStudyController.StartTraining(); 
+        currentFeature="obedienceStudy";
+        signController.ShowExplaination("Obedience Study",
+                    "",
+                    obedienceStudyColor);   
     }
 
     
@@ -145,6 +169,26 @@ public class MenuController : MonoBehaviour
     
     }
 
+     public void OnSelectObedienceStudyFeature()
+    {
+        if (Time.time < nextAllowedClickTime) return; 
+        nextAllowedClickTime = Time.time + globalCooldown;
+
+        if (currentFeature == "obedienceStudy")
+        {
+            TurnOffAllFeatures();
+            return; 
+        }
+
+        TurnOffAllFeatures();
+        metricsMenuController.SetSpeechToggle(true);//possible need to change this if using WOZ
+        currentFeature="obedienceStudy";
+        signController.ShowExplaination("Obedience Study",
+                        "Participate in the obedience study to train Qoobo.",
+                        obedienceStudyColor);
+    
+    }
+
     private void TurnOffAllFeatures()
     {
         currentFeature=null;
@@ -154,6 +198,7 @@ public class MenuController : MonoBehaviour
         if (TVcontroller != null) TVcontroller.Deactivate();
         if (frisbeeController != null) frisbeeController.Deactivate();
         if(CustomisationManager!=null)CustomisationManager.Deactivate();
+        if(obedienceStudyController!=null)obedienceStudyController.Deactivate();
         
         //when adding features to the menu controller add there deactivation here
     }

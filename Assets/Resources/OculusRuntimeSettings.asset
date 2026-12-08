@@ -16,6 +16,6 @@ MonoBehaviour:
   colorSpace: 7
   requestsVisualFaceTracking: 1
   requestsAudioFaceTracking: 1
-  telemetryProjectGuid: be6c1a06-081e-40d3-9547-dd876179383c
+  telemetryProjectGuid: 4142fd0b-5a63-46d9-8369-eb99e9f8fae2
   bodyTrackingFidelity: 1
   bodyTrackingJointSet: 0
